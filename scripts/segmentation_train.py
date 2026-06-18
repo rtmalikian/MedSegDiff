@@ -41,7 +41,7 @@ def main():
 
         ds = BRATSDataset3D(args.data_dir, transform_train, test_flag=False)
         args.in_ch = 5
-    elif any(Path(args.data_dir).glob("*\*.nii.gz")):
+    elif any(Path(args.data_dir).glob("*/*.nii.gz")):
         tran_list = [transforms.Resize((args.image_size,args.image_size)),]
         transform_train = transforms.Compose(tran_list)
         print("Your current directory : ",args.data_dir)
